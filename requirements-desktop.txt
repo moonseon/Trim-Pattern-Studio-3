@@ -1,0 +1,16 @@
+# Trim Pattern Studio - tested versions (Python 3.12, Windows x64 wheels available)
+cadquery-ocp==8.0.1.1.0
+numpy>=2.0
+scipy>=1.13
+trimesh==5.2.2
+embreex>=4.4
+rtree>=1.3
+libigl==2.6.3
+shapely>=2.0
+matplotlib>=3.9
+# R2.0: embedded 3D view
+PyOpenGL>=3.1.7
+pyopengltk>=0.0.4
+# R3.0: results viewer (PDF pages, images)
+pypdfium2>=4.30
+pillow>=10.0

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html><body style="margin:0">
+<script>
+// Minimal Streamlit component: reports the browser window height so the app can fit one screen.
+function send(type, data) { window.parent.postMessage(Object.assign({isStreamlitMessage: true, type: type}, data), "*"); }
+function height() { try { return window.top.innerHeight; } catch (e) { return window.screen.availHeight - 80; } }
+let last = 0, timer = null;
+function report() {
+  const h = height();
+  if (Math.abs(h - last) < 12) return;      // ignore tiny changes
+  last = h;
+  send("streamlit:setComponentValue", {value: h, dataType: "json"});
+}
+send("streamlit:componentReady", {apiVersion: 1});
+send("streamlit:setFrameHeight", {height: 0});
+window.addEventListener("message", e => { if (e.data && e.data.type === "streamlit:render") report(); });
+try { window.top.addEventListener("resize", () => { clearTimeout(timer); timer = setTimeout(report, 400); }); } catch (e) {}
+</script>
+</body></html>
